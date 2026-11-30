@@ -1,5 +1,11 @@
 # Atlas – Änderungen
 
+## 2.40 (30.11.2026) – Mikrofon: „audio-capture“ (Mikrofon belegt)
+- „Mikrofon bereit“ erscheint erst, wenn iOS wirklich Ton liefert (Ereignis audiostart bzw. erstes Erkennungsergebnis) – vorher schon beim bloßen Start der Erkennung. Bis dahin „Mikrofon startet …“; kommt nach 2,5 s kein Ton: „Mikrofon gestartet, liefert aber keinen Ton (belegt?)“.
+- Fehler audio-capture bei laufender Kamera (iOS): Kamera und Spracherkennung greifen gleichzeitig auf die Aufnahme zu. Atlas pausiert jetzt die Kamera für die Dauer des Gesprächs und startet die Aufnahme neu (iPhone: ggf. „Du bist dran – tippen“). Nach dem Gespräch schaltet sich die Kamera von selbst wieder ein (Prüfung alle 5 s). Gilt bis zum Neustart der App.
+- Fehlertext nennt die häufigsten Ursachen konkret: Bildschirmaufnahme mit Mikrofon, Telefonat/FaceTime, andere App mit Mikrofon.
+- Rückfall: /alt/2.39/.
+
 ## 2.39 (27.11.2026) – Gesprächsablauf: schneller, hört länger zu
 - Ursache „hört nicht weiter zu“: Nach Atlas' Antwort öffnete sich das Mikrofon, aber kam binnen 5,5 s (gezählt ab Aufruf, nicht ab Mikrofon bereit) kein Wort, beendete Atlas das ganze Gespräch. Jetzt: bis zu 12 s Zeit fürs erste Wort, gezählt ab „Mikrofon bereit“. Ende-Erkennung mitten im Reden unverändert.
 - Ursache „wird langsamer“: Ab 18 Wörtern schaltete Atlas auf den Experten-Modus (mehr Verlauf, Nachdenk-Vorlauf des Modells, mögliche Websuche). Bei normalem Erzählen passierte das ab Runde 2–3 ständig. Jetzt: Experten-Modus nur über die Themenliste oder ab 45 Wörtern; in Gesprächsrunden kein Nachdenk-Vorlauf (außer Studien-Briefing); Websuche nur bei echten Recherche-Fragen (aktuell, News, Studie, Wetter, „such mal“); Gesprächsverlauf wird zwischengespeichert (prompt caching), damit spätere Runden nicht langsamer werden.
