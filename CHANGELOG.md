@@ -1,5 +1,8 @@
 # Atlas – Änderungen
 
+## 2.40 + Web-Manifest (20.12.2026)
+- `manifest.webmanifest` (Anzeige „fullscreen“) + Symbole 192/512 px ergänzt und in index.html verlinkt: Auf Android/Amazon-Tablets startet Atlas vom Startbildschirm ohne Browserleiste (iPad nutzt weiterhin apple-mobile-web-app-capable). Sonst nichts verändert. Hinweis für spätere Builds: die `<link rel="manifest">`-Zeile in der Quelle übernehmen.
+
 ## 2.40 (30.11.2026) – Mikrofon: „audio-capture“ (Mikrofon belegt)
 - „Mikrofon bereit“ erscheint erst, wenn iOS wirklich Ton liefert (Ereignis audiostart bzw. erstes Erkennungsergebnis) – vorher schon beim bloßen Start der Erkennung. Bis dahin „Mikrofon startet …“; kommt nach 2,5 s kein Ton: „Mikrofon gestartet, liefert aber keinen Ton (belegt?)“.
 - Fehler audio-capture bei laufender Kamera (iOS): Kamera und Spracherkennung greifen gleichzeitig auf die Aufnahme zu. Atlas pausiert jetzt die Kamera für die Dauer des Gesprächs und startet die Aufnahme neu (iPhone: ggf. „Du bist dran – tippen“). Nach dem Gespräch schaltet sich die Kamera von selbst wieder ein (Prüfung alle 5 s). Gilt bis zum Neustart der App.
